@@ -11,7 +11,10 @@
     }
   ],
   "autoload": {
-    "files": ["src/OneflowSDK.php", "src/ProductionSDK.php"]
+    "files": [
+      "src/OneflowSDK.php",
+      "src/ProductionSDK.php"
+    ]
   },
   "require": {
     "php": "^8.4"
@@ -22,5 +25,8 @@
   },
   "scripts": {
     "test": "./vendor/bin/phpunit --bootstrap ./vendor/autoload.php --testdox --coverage-clover=coverage.xml --coverage-html coverage --whitelist src tests"
+  },
+  "suggest": {
+    "ext-xdebug": "Enables PHPUnit code coverage."
   }
 }

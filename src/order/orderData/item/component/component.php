@@ -1,5 +1,8 @@
 <?php
 
+declare(strict_types=1);
+
+
 require_once __DIR__ . "/finish/finish.php";
 require_once __DIR__ . "/colour/colour.php";
 

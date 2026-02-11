@@ -1,5 +1,8 @@
 <?php
 
+declare(strict_types=1);
+
+
 require_once __DIR__ . "/carrier/carrier.php";
 require_once __DIR__ . "/address/address.php";
 require_once __DIR__ . "/attachments/attachments.php";

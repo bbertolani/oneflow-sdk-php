@@ -26,3 +26,13 @@ Download the .zip file of this project and unzip it in the desire location. [Dow
 ## Samples ##
 
 You can find a lot of samples [here](samples).
+
+## Testing ##
+
+Run tests with:
+
+    /opt/homebrew/opt/php@8.4/bin/php ./vendor/bin/phpunit --bootstrap ./vendor/autoload.php --testdox tests
+
+For code coverage, install Xdebug and set:
+
+    XDEBUG_MODE=coverage

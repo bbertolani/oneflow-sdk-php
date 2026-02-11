@@ -1,5 +1,8 @@
 <?php
 
+declare(strict_types=1);
+
+
 $colours = [
 	"4"=>"4process",
 	"1"=>"black",

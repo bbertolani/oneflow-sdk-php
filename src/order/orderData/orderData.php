@@ -1,5 +1,8 @@
 <?php
 
+declare(strict_types=1);
+
+
 require_once __DIR__ . "/error/error.php";
 require_once __DIR__ . "/item/item.php";
 require_once __DIR__ . "/stockItem/stockItem.php";
