@@ -246,6 +246,7 @@ class OneflowSDK {
 		$url = $this->url.$path;
 		$urlParts = parse_url($url);
 		$fullPath = $urlParts['path'];
+		$response = null;
 
 		if (filter_var($url, FILTER_VALIDATE_URL)===FALSE) {
             return false;

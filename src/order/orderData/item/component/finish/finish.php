@@ -6,7 +6,6 @@ declare(strict_types=1);
 /**
  * OneFlowFinish class.
  * 
- * @extends OneFlowBase
  */
 class OneFlowFinish extends OneFlowBase {
 

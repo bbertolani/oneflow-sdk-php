@@ -6,7 +6,6 @@ declare(strict_types=1);
 /**
  * OneFlowCarrier class.
  * 
- * @extends OneFlowBase
  */
 class OneFlowCarrier extends OneFlowBase {
 

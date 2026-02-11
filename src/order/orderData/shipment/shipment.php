@@ -10,7 +10,6 @@ require_once __DIR__ . "/attachments/attachments.php";
 /**
  * OneFlowShipment class.
  *
- * @extends OneFlowBase
  */
 class OneFlowShipment extends OneFlowBase {
 

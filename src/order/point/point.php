@@ -6,7 +6,6 @@ declare(strict_types=1);
 /**
  * OneFlowPoint class.
  * 
- * @extends OneFlowBase
  */
 class OneFlowPoint extends OneFlowBase	{
 

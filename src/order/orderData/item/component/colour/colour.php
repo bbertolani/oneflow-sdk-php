@@ -6,7 +6,6 @@ declare(strict_types=1);
 /**
  * OneFlowColour class.
  * 
- * @extends OneFlowBase
  */
 class OneFlowColour extends OneFlowBase {
 

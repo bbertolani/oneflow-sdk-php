@@ -9,7 +9,6 @@ require_once __DIR__ . "/colour/colour.php";
 /**
  * OneFlowComponent class.
  *
- * @extends OneFlowBase
  */
 class OneFlowComponent extends OneFlowBase	{
 
@@ -83,6 +82,8 @@ class OneFlowComponent extends OneFlowBase	{
      * @var mixed
      */
     public $extraData;
+    public $finish;
+    public $colour;
     /**
 	 * init function.
 	 *

@@ -9,7 +9,6 @@ require_once __DIR__ . "/orderData/orderData.php";
 /**
  * OneFlowOrder class.
  *
- * @extends OneFlowBase
  */
 class OneFlowOrder extends OneFlowBase	{
 

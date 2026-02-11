@@ -6,7 +6,6 @@ declare(strict_types=1);
 /**
  * OneFlowStockItem class.
  *
- * @extends OneFlowBase
  */
 class OneFlowStockItem extends OneFlowBase {
 

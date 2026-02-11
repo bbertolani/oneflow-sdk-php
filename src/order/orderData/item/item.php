@@ -8,7 +8,6 @@ require_once __DIR__ . "/component/component.php";
 /**
  * OneFlowItem class.
  *
- * @extends OneFlowBase
  */
 class OneFlowItem extends OneFlowBase {
 
