@@ -1,7 +1,7 @@
 <?php
 date_default_timezone_set('Europe/London');
 error_reporting(E_ALL ^ E_NOTICE);
-require_once '../src/OneflowSDK.php';
+require_once __DIR__ . '/../src/OneflowSDK.php';
 
 //SETUP THE SDK
 $client = new OneflowSDK(
@@ -11,7 +11,7 @@ $client = new OneflowSDK(
 );
 
 //ORDER DATA
-$orderId        = date("Y-m-dHis-").rand(1, 10000);
+$orderId        = date("Y-m-dHis-").random_int(1, 10000);
 $itemId         = $orderId."-1";
 $quantity       = 1;
 $destination    = "order-test";
@@ -22,7 +22,7 @@ $componentCode  = "text";
 $skuCode        = "test-sku";
 $carrierCode    = "royalmail";
 $carrierService = "firstclass";
-$shipTo         = array(
+$shipTo         = [
 	"name"         => "Han Solo",
 	"companyName"  => "The Rebel Alliance",
 	"address1"     => "The Cantina",
@@ -35,7 +35,7 @@ $shipTo         = array(
 	"country"      => "Tatooine",
 	"email"        => "han@starwars.com",
 	"phone"        => "0123412341234"
-);
+];
 
 /////////////////////////////////////////////////////////////////
 //NO CHANGES REQUIRED BELOW HERE

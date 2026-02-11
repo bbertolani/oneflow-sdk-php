@@ -1,7 +1,7 @@
 <?php
 date_default_timezone_set('Europe/London');
 error_reporting(E_ALL);
-require_once '../src/ProductionSDK.php';
+require_once __DIR__ . '/../src/ProductionSDK.php';
 
 $productionClient = new ProductionSDK(
 	'https://ONEFLOW-URL-HERE/api',

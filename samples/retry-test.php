@@ -1,7 +1,7 @@
 <?php
 date_default_timezone_set('Europe/London');
 error_reporting(E_ALL);
-require_once '../src/OneflowSDK.php';
+require_once __DIR__ . '/../src/OneflowSDK.php';
 
 $retryDelay = function($attempt, $status) {
 	echo "Delaying. Attempt: " .$attempt." Status: " .$status."\n";
@@ -9,7 +9,9 @@ $retryDelay = function($attempt, $status) {
 };
 
 $retryCondition = function ($status, $method, $path) {
-	if ($status === '200') return false;
+	if ($status === '200') {
+        return false;
+    }
 	echo "Retrying. Status: " .$status." Method: " .$method." Path: " .$path."\n";
 	return true;
 };

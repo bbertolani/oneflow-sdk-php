@@ -1,7 +1,7 @@
 <?php
 date_default_timezone_set('Europe/London');
 error_reporting(E_ALL);
-require_once '../src/OneflowSDK.php';
+require_once __DIR__ . '/../src/OneflowSDK.php';
 
 //SETUP THE SDK
 $client = new OneflowSDK(
