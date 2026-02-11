@@ -114,16 +114,16 @@ final class OneflowOrderTest extends TestCase
 
 		// Execute
 		$json = $order->toJSON();
-		$result = json_decode($json);
+		$result = json_decode((string) $json);
 
 		// Assert
 		$validationOutput = $order->validateOrder();
 		$this->assertEquals("Valid Order\n", $validationOutput);
 
 		// Order
-		$this->assertObjectHasAttribute('orderData', $result);
-		$this->assertObjectHasAttribute('destination', $result);
-		$this->assertObjectHasAttribute('extraData', $result->orderData);
+		$this->assertTrue(property_exists($result, 'orderData'));
+		$this->assertTrue(property_exists($result, 'destination'));
+		$this->assertTrue(property_exists($result->orderData, 'extraData'));
 		$this->assertEquals('destinationName', $result->destination->name);
 		$this->assertEquals('uniqueSourceOrderId', $result->orderData->sourceOrderId);
 		$this->assertEquals('customerName', $result->orderData->customerName);
@@ -145,7 +145,7 @@ final class OneflowOrderTest extends TestCase
 		$this->assertEquals(4.4, $outputItem->unitPrice);
 		$this->assertEquals(5.5, $outputItem->unitWeight);
 		$this->assertEquals('my item dispatch alert', $outputItem->dispatchAlert);
-		$this->assertObjectHasAttribute('extraData', $outputItem);
+		$this->assertTrue(property_exists($outputItem, 'extraData'));
 		$this->assertEquals('value3', $outputItem->extraData->param3);
 		$this->assertEquals('value4', $outputItem->extraData->param4);
 
@@ -158,13 +158,13 @@ final class OneflowOrderTest extends TestCase
 		$this->assertEquals(true, $outputComponent->fetch);
 		$this->assertEquals(false, $outputComponent->localFile);
 		$this->assertEquals(5, $outputComponent->duplicate);
-		$this->assertObjectHasAttribute('attributes', $outputComponent);
+		$this->assertTrue(property_exists($outputComponent, 'attributes'));
 		$this->assertEquals('bar', $outputComponent->attributes->fooString);
 		$this->assertEquals(123, $outputComponent->attributes->fooNumber);
 		$this->assertEquals(true, $outputComponent->preflight);
 		$this->assertEquals('custom', $outputComponent->preflightProfile);
 		$this->assertEquals('preflightProfileId', $outputComponent->preflightProfileId);
-		$this->assertObjectHasAttribute('extraData', $outputComponent);
+		$this->assertTrue(property_exists($outputComponent, 'extraData'));
 		$this->assertEquals('value5', $outputComponent->extraData->param5);
 		$this->assertEquals('value6', $outputComponent->extraData->param6);
 
@@ -179,9 +179,9 @@ final class OneflowOrderTest extends TestCase
 		$outputTextComponent = $outputSourceProductItem->components[0];
 		$outputCoverComponent = $outputSourceProductItem->components[1];
 		$this->assertEquals('text', $outputTextComponent->code);
-		$this->assertObjectHasAttribute('custom', $outputTextComponent->attributes);
+		$this->assertTrue(property_exists($outputTextComponent->attributes, 'custom'));
 		$this->assertEquals('cover', $outputCoverComponent->code);
-		$this->assertObjectHasAttribute('additional', $outputCoverComponent->attributes);
+		$this->assertTrue(property_exists($outputCoverComponent->attributes, 'additional'));
 
 		// Stock items
 		$this->assertEquals(1, count($result->orderData->stockItems));
@@ -202,7 +202,7 @@ final class OneflowOrderTest extends TestCase
 		$this->assertEquals(false, $outputShipment->canShipEarly);
 		$this->assertEquals('2019-04-01', $outputShipment->shipByDate);
 
-		$this->assertObjectHasAttribute('shipTo', $outputShipment);
+		$this->assertTrue(property_exists($outputShipment, 'shipTo'));
 		$this->assertEquals('name', $outputShipment->shipTo->name);
 		$this->assertEquals('companyName', $outputShipment->shipTo->companyName);
 		$this->assertEquals('address1', $outputShipment->shipTo->address1);
@@ -216,7 +216,7 @@ final class OneflowOrderTest extends TestCase
 		$this->assertEquals('phone', $outputShipment->shipTo->phone);
 		$this->assertEquals('email', $outputShipment->shipTo->email);
 
-		$this->assertObjectHasAttribute('returnAddress', $outputShipment);
+		$this->assertTrue(property_exists($outputShipment, 'returnAddress'));
 		$this->assertEquals('name', $outputShipment->returnAddress->name);
 		$this->assertEquals('companyName', $outputShipment->returnAddress->companyName);
 		$this->assertEquals('address1', $outputShipment->returnAddress->address1);
@@ -229,7 +229,7 @@ final class OneflowOrderTest extends TestCase
 		$this->assertEquals('country', $outputShipment->returnAddress->country);
 		$this->assertEquals('phone', $outputShipment->returnAddress->phone);
 
-		$this->assertObjectHasAttribute('carrier', $outputShipment);
+		$this->assertTrue(property_exists($outputShipment, 'carrier'));
 		$this->assertEquals('carrierCode', $outputShipment->carrier->code);
 		$this->assertEquals('carrierService', $outputShipment->carrier->service);
 		$this->assertEquals('carrierAlias', $outputShipment->carrier->alias);
@@ -242,7 +242,7 @@ final class OneflowOrderTest extends TestCase
 		$this->assertEquals('application/pdf', $outputAttachment->contentType);
 		$this->assertEquals(false, $outputAttachment->fetch);
 
-		$this->assertObjectHasAttribute('carrierFields', $outputShipment);
+		$this->assertTrue(property_exists($outputShipment, 'carrierFields'));
 		$this->assertEquals('carrierValue1', $outputShipment->carrierFields->carrierField1);
 		$this->assertEquals('carrierValue2', $outputShipment->carrierFields->carrierField2);
 
