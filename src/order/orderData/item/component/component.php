@@ -1,7 +1,7 @@
 <?php
 
-require_once "finish/finish.php";
-require_once "colour/colour.php";
+require_once __DIR__ . "/finish/finish.php";
+require_once __DIR__ . "/colour/colour.php";
 
 /**
  * OneFlowComponent class.
@@ -11,12 +11,83 @@ require_once "colour/colour.php";
 class OneFlowComponent extends OneFlowBase	{
 
 	/**
+     * @var mixed
+     */
+    public $type;
+    /**
+     * @var mixed
+     */
+    public $code;
+    public $fetch;
+    /**
+     * @var bool
+     */
+    public $localFile;
+    public $path;
+    /**
+     * @var mixed
+     */
+    public $barcode;
+    /**
+     * @var mixed
+     */
+    public $paper;
+    /**
+     * @var mixed
+     */
+    public $weight;
+    /**
+     * @var mixed
+     */
+    public $pages;
+    /**
+     * @var bool
+     */
+    public $preflight;
+    /**
+     * @var string
+     */
+    public $preflightProfile;
+    /**
+     * @var string
+     */
+    public $preflightProfileId;
+    /**
+     * @var mixed
+     */
+    public $width;
+    /**
+     * @var mixed
+     */
+    public $height;
+    /**
+     * @var mixed
+     */
+    public $componentId;
+    /**
+     * @var mixed
+     */
+    public $sourceComponentId;
+    /**
+     * @var mixed[]
+     */
+    public $attributes;
+    /**
+     * @var int
+     */
+    public $duplicate;
+    /**
+     * @var mixed
+     */
+    public $extraData;
+    /**
 	 * init function.
 	 *
 	 * @access public
 	 * @return void
 	 */
-	public function init()      {
+	#[\Override]
+    public function init()      {
 		$this->__addProperty("componentId");
 		$this->__addProperty("sourceComponentId");
 		$this->__addProperty("type");
@@ -108,7 +179,7 @@ class OneFlowComponent extends OneFlowBase	{
 	public function setLocalPath($path){
 		$this->fetch = false;
 		$this->localFile = true;
-		$this->path = basename($path);
+		$this->path = basename((string) $path);
 
 		global $OneFlowFilenames;
 		$OneFlowFilenames[] = $path;
@@ -125,11 +196,7 @@ class OneFlowComponent extends OneFlowBase	{
 	public function setPath($path){
 		global $OneFlowFilenames;
 
-		if ($this->fetch)	{
-			$this->path = $path;
-		}	else	{
-			$this->path = basename($path);
-		}
+		$this->path = $this->fetch ? $path : basename((string) $path);
 
 		$OneFlowFilenames[] = $path;
 	}
@@ -243,7 +310,9 @@ class OneFlowComponent extends OneFlowBase	{
 	 */
 	public function setPreflightProfileId($preflightProfileId)	{
 		$this->preflightProfileId = $preflightProfileId;
-        if ($preflightProfileId) $this->setPreflightProfile("custom");
+        if ($preflightProfileId) {
+            $this->setPreflightProfile("custom");
+        }
 	}
 
     /**

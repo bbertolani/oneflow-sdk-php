@@ -1,10 +1,10 @@
 <?php
 
-$colours = Array(
+$colours = [
 	"4"=>"4process",
 	"1"=>"black",
 	"0"=>"none"
-);
+];
 
 class cRegistration {
     public $name;
@@ -27,7 +27,10 @@ class cEventType {
 }
 
 class cEvent {
-    public $step;
+    private $_id;
+    private $__v;
+    private $averageTime;
+    private $setupTime;
     public $code;
     public $eventTypeId;
     public $name;
@@ -36,13 +39,12 @@ class cEvent {
     public $wallId;
     public $wallName;
     
-    function __construct($step, $event){
+    function __construct(public $step, $event){
 		$this->name = $event->name;
 		$this->code = $event->code;
 		$this->description = $event->description;
 		$this->phase = $event->phase;
 		$this->eventTypeId = $event->_id;
-		$this->step = $step;
 		
 		if ($this->phase!="reconcile")	{
 			unset($this->wallId);
@@ -58,24 +60,25 @@ class cEvent {
 }
 
 class cFinish     {
-    public $side1;
-    public $side2;
-    function __construct(){
-	    $this->side1 = "none";
-	    $this->side2 = "none";
+    public $side1 = "none";
+    public $side2 = "none";
+    function __construct()
+    {
     }
 }
 
 class cColour     {
-    public $side1;
-    public $side2;
-    function __construct(){
-	    $this->side1 = "none";
-	    $this->side2 = "none";
+    public $side1 = "none";
+    public $side2 = "none";
+    function __construct()
+    {
     }
 }
 
 class cComponent	{
+    private readonly \cColour $colour;
+    private readonly \cFinish $finish;
+    private array $route = [];
     public $type;
     public $code;
     public $stockId;
@@ -89,30 +92,24 @@ class cComponent	{
     function __construct(){
 	    $this->colour = new cColour();
 	    $this->finish = new cFinish();
-	    $this->route = Array();
     }
 }
 
 class cProduct	{
 
+    private array $components = [];
     public $accountId;
-    public $imposedInternally;
+    public $imposedInternally = false;
     public $description;
-    public $shrinkWrap;
-    public $binding;
-    public $folding;
-    public $bulkQuantity;
-    public $unitWeight;
+    public $shrinkWrap = false;
+    public $binding = "none";
+    public $folding = "none";
+    public $bulkQuantity = false;
+    public $unitWeight = 10;
     public $productCode;
     
-    function __construct(){
-	    $this->imposedInternally = false;
-	    $this->shrinkWrap = false;
-	    $this->bulkQuantity = false;
-	    $this->unitWeight = 10;
-	    $this->folding = "none";
-	    $this->binding = "none";
-	    $this->components = Array();
+    function __construct()
+    {
     }
     
 }
@@ -148,12 +145,9 @@ class cSku	{
 }
 
 class cPaper	{
-	public $name;
-	public $code;
-    function __construct($name, $code){
-	    $this->name = $name;
-	    $this->code = $code;
-	}
+	function __construct(public $name, public $code)
+    {
+    }
 }
 
 class cObject	{

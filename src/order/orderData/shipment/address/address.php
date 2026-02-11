@@ -8,12 +8,61 @@
 class OneFlowAddress extends OneFlowBase {
 
 	/**
+     * @var mixed
+     */
+    public $name;
+    /**
+     * @var mixed
+     */
+    public $companyName;
+    /**
+     * @var mixed
+     */
+    public $address1;
+    /**
+     * @var mixed
+     */
+    public $address2;
+    /**
+     * @var mixed
+     */
+    public $address3;
+    /**
+     * @var mixed
+     */
+    public $town;
+    /**
+     * @var mixed
+     */
+    public $state;
+    /**
+     * @var mixed
+     */
+    public $postcode;
+    /**
+     * @var mixed
+     */
+    public $isoCountry;
+    /**
+     * @var mixed
+     */
+    public $country;
+    /**
+     * @var mixed
+     */
+    public $phone;
+    /**
+     * @var mixed
+     */
+    public $email;
+    /**
 	 * init function.
 	 *
 	 * @access public
 	 * @return void
 	 */
-	public function init()      {
+	#[\Override]
+    public function init()      {
 
 		$this->__addProperty("name", "", true);
 		$this->__addProperty("companyName");

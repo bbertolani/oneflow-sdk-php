@@ -3,7 +3,7 @@
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 
 global $OneFlowLevel;
-$OneFlowFilenames = Array();
+$OneFlowFilenames = [];
 
 /**
  * OneFlow class.
@@ -17,10 +17,10 @@ class OneFlow {
  */
 class OneFlowBase	{
 
-	private $__children = Array();
-	private $__required = Array();
-	private $__lists = Array();
-	private $__validation = Array();
+	private $__children = [];
+	private $__required = [];
+	private $__lists = [];
+	private $__validation = [];
 
 	/**
 	 * __construct function.
@@ -66,8 +66,12 @@ class OneFlowBase	{
 	 * @return void
 	 */
 	public function __addProperty($name, $default = null, $required=false)	{
-		if ($default !== null) $this->$name = $default;
-		if ($required)	$this->__required[] = $name;
+		if ($default !== null) {
+            $this->$name = $default;
+        }
+		if ($required) {
+            $this->__required[] = $name;
+        }
 	}
 
 	/**
@@ -94,7 +98,7 @@ class OneFlowBase	{
 	 */
 	public function __addArray($collection, $class){
 		$this->__children[$collection] = $class;
-		$this->$collection = Array();
+		$this->$collection = [];
 	}
 
 	/**
@@ -116,7 +120,7 @@ class OneFlowBase	{
 	public function isValid()	{
 		global $OneFlowFilenames;
 
-		$this->__validation = Array();
+		$this->__validation = [];
 
 		foreach ($this->__required as $fieldName)	{
 			$value = $this->$fieldName;
@@ -130,10 +134,12 @@ class OneFlowBase	{
 				$set=true;
 			}
 
-			if ($value===null)		$set = false;
+			if ($value===null) {
+                $set = false;
+            }
 
 			if (!$set) {
-				$this->__validation[] = get_class($this).".".$fieldName." is required";
+				$this->__validation[] = static::class.".".$fieldName." is required";
 			}
 		}
 
@@ -142,7 +148,7 @@ class OneFlowBase	{
 			$value = $this->$listName;
 
 			if (!in_array($value, $list)) {
-				$this->__validation[] = "'$value' is not a valid selection for ".get_class($this).".$listName";
+				$this->__validation[] = "'$value' is not a valid selection for ".static::class.".$listName";
 			}
 		}
 
@@ -151,35 +157,26 @@ class OneFlowBase	{
 		foreach ($this as $key=>$value)	{
 			$type = gettype($value);
 
-			if ($type=="array")	{
-
-				if (isset($children[$key]))	{
+			if ($type === "array") {
+                if (isset($children[$key]))	{
 					//cycle through the array
 					foreach ($value as $arrayKey=>$arrayItem)	{
 						$arrayItemType = gettype($value[$arrayKey]);
-						if ($arrayItemType=="object"){
+						if ($arrayItemType === "object"){
 							$this->__validation = array_merge($this->__validation, $value[$arrayKey]->isValid());
 						}
 					}
 				}
-
-			} else if ($type=="object")	{
-
-				if (isset($children[$key]))	{
+            } elseif ($type === "object") {
+                if (isset($children[$key]))	{
 					$this->__validation = array_merge($this->__validation, $value->isValid());
 				}
-
-			}	else {
-
-				if ($key=="path")	{
-
-					$uniqueCount = count(array_unique($OneFlowFilenames));
-					if ($uniqueCount!=count($OneFlowFilenames))	{
-						$this->__validation = array_merge($this->__validation, Array("Unique filenames are required"));
+            } elseif ($key=="path") {
+                $uniqueCount = count(array_unique($OneFlowFilenames));
+                if ($uniqueCount !== count($OneFlowFilenames))	{
+						$this->__validation = array_merge($this->__validation, ["Unique filenames are required"]);
 					}
-
-				}
-			}
+            }
 		}
 
 		//remove fields if empty
@@ -201,14 +198,14 @@ class OneFlowBase	{
 	 * @return void
 	 */
 	public function removeIfEmpty($key)	{
-		if (substr($key,0,2)!="__")	{
-			if ($this->$key===Array()) {
+		if (!str_starts_with((string) $key, "__"))	{
+			if ($this->$key===[]) {
 				unset($this->$key);
 			}
 			elseif ($this->$key==="") {
 				unset($this->$key);
 			}
-			elseif (is_object($this->$key) && (count(get_object_vars($this->$key))== 4)) {
+			elseif (is_object($this->$key) && (count(get_object_vars($this->$key)) === 4)) {
 				unset($this->$key);
 			}
 		}
@@ -223,7 +220,9 @@ class OneFlowBase	{
 	 * @return void
 	 */
 	public function setValue($name, $value)	{
-		if (property_exists($this, $name))	$this->$name = $value;
+		if (property_exists($this, $name)) {
+            $this->$name = $value;
+        }
 	}
 
 	/**
@@ -234,13 +233,15 @@ class OneFlowBase	{
 	 * @return void
 	 */
 	public function setValues($values)	{
-		if ($values==null) return;
+		if ($values==null) {
+            return;
+        }
 		//go through each of the properties of the incoming value
 		foreach ($values as $name=>$value)	{
 			$type = gettype($value);
 
-			if ($type=="array")	{
-				if (isset($this->__children[$name]))	{
+			if ($type === "array") {
+                if (isset($this->__children[$name]))	{
 					//cycle through the array
 					foreach ($value as $element)	{
 						$baseClassname = $this->__children[$name];
@@ -259,16 +260,14 @@ class OneFlowBase	{
 						$this->{$name}[] = $element;
 					}
 				}
-
-			} else if ($type=="object")	{
-				if (isset($this->__children[$name]))	{
+            } elseif ($type === "object") {
+                if (isset($this->__children[$name]))	{
 					$baseClassname = $this->__children[$name];
 
 					$classname = "OneFlow".$baseClassname;
 					$this->{$name} = new $classname($value);
 				}
-
-			}	else	{
+            } else	{
 				$this->setValue($name, $value);
 			}
 		}
@@ -290,21 +289,18 @@ class OneFlowBase	{
 			$type = gettype($this->$key);
 			$spacer = str_repeat("  ",$OneFlowLevel);
 
-			if (substr($key,0,2)!="__")	{
+			if (!str_starts_with($key, "__"))	{
 
-				if ($type=="array")	{
-
-					$xml .= "$spacer<$key>\n";
-
-					$array = $this->$key;
-					$OneFlowLevel++;
-					$spacer = str_repeat("  ",$OneFlowLevel);
-
-					$index=0;
-					foreach ($array as $element)	{
+				if ($type === "array") {
+                    $xml .= "$spacer<$key>\n";
+                    $array = $this->$key;
+                    $OneFlowLevel++;
+                    $spacer = str_repeat("  ",$OneFlowLevel);
+                    $index=0;
+                    foreach ($array as $element)	{
 
 						$arrayType = gettype($element);
-						if ($arrayType=="object")	{
+						if ($arrayType === "object")	{
 							$xml .= "$spacer<arrayItem index=\"$index\">\n";
 							$xml .= $element->objectToXML();
 							$xml .= "$spacer</arrayItem>\n";
@@ -312,18 +308,14 @@ class OneFlowBase	{
 							$xml .= "$spacer<arrayItem index=\"$index\">$element</arrayItem>\n";
 						}
 					}
-
-					$OneFlowLevel--;
-					$spacer = str_repeat("  ",$OneFlowLevel);
-
-					$xml .= "$spacer</$key>\n";
-				}	else if ($type=="object")	{
-
-					$xml .= "$spacer<$key>\n";
-					$xml .= $this->$key->objectToXML();
-					$xml .= "$spacer</$key>\n";
-
-				} 	else	{
+                    $OneFlowLevel--;
+                    $spacer = str_repeat("  ",$OneFlowLevel);
+                    $xml .= "$spacer</$key>\n";
+                } elseif ($type === "object") {
+                    $xml .= "$spacer<$key>\n";
+                    $xml .= $this->$key->objectToXML();
+                    $xml .= "$spacer</$key>\n";
+                } else	{
 					$xml .= "$spacer<$key>$value</$key>\n";
 				}
 			}
@@ -367,7 +359,7 @@ class OneFlowBase	{
 	    $prev_char = '';
 	    $in_quotes = false;
 	    $ends_line_level = NULL;
-	    $json_length = strlen( $json );
+	    $json_length = strlen( (string) $json );
 
 	    for( $i = 0; $i < $json_length; $i++ ) {
 	        $char = $json[$i];
@@ -377,10 +369,10 @@ class OneFlowBase	{
 	            $new_line_level = $ends_line_level;
 	            $ends_line_level = NULL;
 	        }
-	        if( $char === '"' && $prev_char != '\\' ) {
-	            $in_quotes = !$in_quotes;
-	        } else if( ! $in_quotes ) {
-	            switch( $char ) {
+	        if ($char === '"' && $prev_char != '\\') {
+                $in_quotes = !$in_quotes;
+            } elseif (! $in_quotes) {
+                switch( $char ) {
 	                case '}': case ']':
 	                    $level--;
 	                    $ends_line_level = NULL;
@@ -403,7 +395,7 @@ class OneFlowBase	{
 	                    $new_line_level = NULL;
 	                    break;
 	            }
-	        }
+            }
 	        if( $new_line_level !== NULL ) {
 	            $result .= "\n".str_repeat( "\t", $new_line_level );
 	        }

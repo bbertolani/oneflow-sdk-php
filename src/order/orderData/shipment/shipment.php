@@ -1,8 +1,8 @@
 <?php
 
-require_once "carrier/carrier.php";
-require_once "address/address.php";
-require_once "attachments/attachments.php";
+require_once __DIR__ . "/carrier/carrier.php";
+require_once __DIR__ . "/address/address.php";
+require_once __DIR__ . "/attachments/attachments.php";
 
 /**
  * OneFlowShipment class.
@@ -11,13 +11,63 @@ require_once "attachments/attachments.php";
  */
 class OneFlowShipment extends OneFlowBase {
 
-	/**
+	public $attachments;
+    /**
+     * @var mixed
+     */
+    public $shipTo;
+    /**
+     * @var mixed
+     */
+    public $carrier;
+    /**
+     * @var mixed
+     */
+    public $returnAddress;
+    /**
+     * @var mixed
+     */
+    public $dispatchAlert;
+    /**
+     * @var mixed
+     */
+    public $shipmentIndex;
+    /**
+     * @var mixed
+     */
+    public $labelName;
+    /**
+     * @var int
+     */
+    public $slaDays;
+    /**
+     * @var bool
+     */
+    public $canShipEarly;
+    /**
+     * @var string
+     */
+    public $shipByDate;
+    /**
+     * @var bool
+     */
+    public $pspBranding;
+    /**
+     * @var mixed
+     */
+    public $cost;
+    /**
+     * @var mixed
+     */
+    public $carrierFields;
+    /**
 	 * init function.
 	 *
 	 * @access public
 	 * @return void
 	 */
-	public function init()      {
+	#[\Override]
+    public function init()      {
 
 		$this->__addObject("shipTo", "Address");
 		$this->__addObject("carrier","Carrier");
@@ -50,9 +100,15 @@ class OneFlowShipment extends OneFlowBase {
 	public function newAttachment($path, $type = null, $contentType = null, $fetch = null)	{
 		$attachment = new OneFlowAttachment();
 		$attachment->setPath($path);
-		if($type) $attachment->setType($type);
-		if($contentType) $attachment->setContentType($contentType);
-		if($fetch !== null) $attachment->setFetch($fetch);
+		if ($type) {
+            $attachment->setType($type);
+        }
+		if ($contentType) {
+            $attachment->setContentType($contentType);
+        }
+		if ($fetch !== null) {
+            $attachment->setFetch($fetch);
+        }
 		$this->attachments[] = $attachment;
 		return end($this->attachments);
 	}

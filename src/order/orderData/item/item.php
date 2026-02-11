@@ -1,6 +1,6 @@
 <?php
 
-require_once "component/component.php";
+require_once __DIR__ . "/component/component.php";
 
 /**
  * OneFlowItem class.
@@ -9,13 +9,68 @@ require_once "component/component.php";
  */
 class OneFlowItem extends OneFlowBase {
 
-	/**
+	public $components;
+    /**
+     * @var string
+     */
+    public $barcode;
+    /**
+     * @var mixed
+     */
+    public $dispatchAlert;
+    public $shipmentIndex;
+    /**
+     * @var mixed
+     */
+    public $binding;
+    /**
+     * @var mixed
+     */
+    public $folding;
+    /**
+     * @var mixed
+     */
+    public $quantity;
+    /**
+     * @var int
+     */
+    public $printQuantity;
+    /**
+     * @var mixed
+     */
+    public $sourceItemId;
+    /**
+     * @var mixed
+     */
+    public $sku;
+    /**
+     * @var string
+     */
+    public $sourceProductId;
+    /**
+     * @var float
+     */
+    public $unitWeight;
+    /**
+     * @var float
+     */
+    public $unitPrice;
+    /**
+     * @var float
+     */
+    public $unitCost;
+    /**
+     * @var mixed
+     */
+    public $extraData;
+    /**
 	 * init function.
 	 *
 	 * @access public
 	 * @return void
 	 */
-	public function init()      {
+	#[\Override]
+    public function init()      {
 		$this->__addArray("components","Component");
 
 		$this->__addProperty("description");
@@ -112,7 +167,7 @@ class OneFlowItem extends OneFlowBase {
 	 * @return boolean
 	 */
 	public function setBinding($binding)	{
-		$this->__addList("binding", Array("perfect", "saddle", "wiro", "pur", "threadSawn"));
+		$this->__addList("binding", ["perfect", "saddle", "wiro", "pur", "threadSawn"]);
 		$this->binding = $binding;
 		return true;
 	}
@@ -125,7 +180,7 @@ class OneFlowItem extends OneFlowBase {
 	 * @return boolean
 	 */
 	public function setFolding($folding)	{
-		$this->__addList("folding", Array("half", "gate", "cross", "concertina", "z", "2", "3"));
+		$this->__addList("folding", ["half", "gate", "cross", "concertina", "z", "2", "3"]);
 		$this->folding = $folding;
 		return true;
 	}

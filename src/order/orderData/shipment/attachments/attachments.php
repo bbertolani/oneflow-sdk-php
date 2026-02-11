@@ -8,12 +8,29 @@
 class OneFlowAttachment extends OneFlowBase {
 
 	/**
+     * @var string
+     */
+    public $path;
+    /**
+     * @var string
+     */
+    public $type;
+    /**
+     * @var string
+     */
+    public $contentType;
+    /**
+     * @var bool
+     */
+    public $fetch;
+    /**
 	 * init function.
 	 *
 	 * @access public
 	 * @return void
 	 */
-	public function init()      {
+	#[\Override]
+    public function init()      {
 		$this->__addProperty("path", "", true);
 		$this->__addProperty("type", "", false);
 		$this->__addProperty("contentType");

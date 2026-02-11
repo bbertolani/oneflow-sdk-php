@@ -1,7 +1,7 @@
 <?php
 
-require_once "point/point.php";
-require_once "orderData/orderData.php";
+require_once __DIR__ . "/point/point.php";
+require_once __DIR__ . "/orderData/orderData.php";
 
 /**
  * OneFlowOrder class.
@@ -11,15 +11,36 @@ require_once "orderData/orderData.php";
 class OneFlowOrder extends OneFlowBase	{
 
 	/**
+     * @var mixed
+     */
+    public $orderData;
+    /**
+     * @var mixed
+     */
+    public $destination;
+    /**
+     * @var mixed
+     */
+    public $source;
+    /**
+     * @var array
+     */
+    public $files;
+    /**
+     * @var mixed
+     */
+    public $_id;
+    /**
 	 * init function.
 	 *
 	 * @access public
 	 * @return void
 	 */
-	public function init()      {
+	#[\Override]
+    public function init()      {
 
 		global $OneFlowFilenames;
-		$OneFlowFilenames  = Array();
+		$OneFlowFilenames  = [];
 
 		$this->__addObject("orderData",		"OrderData");
 		$this->__addObject("destination",	"Point");

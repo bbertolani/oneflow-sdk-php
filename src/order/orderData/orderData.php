@@ -1,9 +1,9 @@
 <?php
 
-require_once "error/error.php";
-require_once "item/item.php";
-require_once "stockItem/stockItem.php";
-require_once "shipment/shipment.php";
+require_once __DIR__ . "/error/error.php";
+require_once __DIR__ . "/item/item.php";
+require_once __DIR__ . "/stockItem/stockItem.php";
+require_once __DIR__ . "/shipment/shipment.php";
 
 /**
  * OneFlowOrderData class.
@@ -12,15 +12,115 @@ require_once "shipment/shipment.php";
  */
 class OneFlowOrderData extends OneFlowBase	{
 
-	/**
+	public $items;
+    /**
+     * @var \OneFlowStockItem[]
+     */
+    public $stockItems;
+    public $shipments;
+    public $printTypes;
+    /**
+     * @var mixed
+     */
+    public $printType;
+    /**
+     * @var string
+     */
+    public $deliveryDate;
+    /**
+     * @var string
+     */
+    public $shipbyDate;
+    /**
+     * @var mixed
+     */
+    public $sourceOrderId;
+    /**
+     * @var mixed
+     */
+    public $customerName;
+    /**
+     * @var mixed
+     */
+    public $email;
+    /**
+     * @var mixed
+     */
+    public $extraData;
+    /**
+     * @var string
+     */
+    public $instructions;
+    /**
+     * @var mixed
+     */
+    public $error;
+    /**
+     * @var mixed
+     */
+    public $status;
+    /**
+     * @var mixed
+     */
+    public $read;
+    /**
+     * @var mixed
+     */
+    public $inqueue;
+    /**
+     * @var mixed
+     */
+    public $counter;
+    /**
+     * @var mixed
+     */
+    public $slaTimestamp;
+    /**
+     * @var mixed
+     */
+    public $date;
+    /**
+     * @var mixed
+     */
+    public $clientTimeZoneMinuts;
+    /**
+     * @var mixed
+     */
+    public $misCode;
+    /**
+     * @var float|int
+     */
+    public $amount;
+    /**
+     * @var mixed
+     */
+    public $currency;
+    /**
+     * @var mixed
+     */
+    public $purchaseOrderNumber;
+    /**
+     * @var mixed
+     */
+    public $consolidatedInvoice;
+    /**
+     * @var mixed
+     */
+    public $tax;
+    /**
+     * @var mixed
+     */
+    public $tags;
+    /**
 	 * init function.
 	 *
 	 * @access public
 	 * @return void
 	 */
-	public function init()      {
+	#[\Override]
+    public function init()      {
 
-		$this->__addList("printType", Array("digital", "litho", "largeformat"));
+		$this->__addList("printType", ["digital", "litho", "largeformat"]);
 
 		$this->__addArray("shipments","Shipment");
 		$this->__addArray("items","Item");

@@ -13,7 +13,8 @@ class OneFlowFinish extends OneFlowBase {
 	 * @access public
 	 * @return void
 	 */
-	public function init()      {
+	#[\Override]
+    public function init()      {
 	  
 		$this->__addProperty("side1","none");
 		$this->__addProperty("side2","none");

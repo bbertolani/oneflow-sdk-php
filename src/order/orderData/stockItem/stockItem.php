@@ -8,11 +8,29 @@
 class OneFlowStockItem extends OneFlowBase {
 
     /**
+     * @var mixed
+     */
+    public $code;
+    /**
+     * @var mixed
+     */
+    public $quantity;
+    public $shipmentIndex;
+    /**
+     * @var string
+     */
+    public $name;
+    /**
+     * @var float|int
+     */
+    public $unitPrice;
+    /**
      * init function.
      *
      * @access public
      * @return void
      */
+    #[\Override]
     public function init()      {
         $this->__addProperty("code");
         $this->__addProperty("quantity", 1, false);

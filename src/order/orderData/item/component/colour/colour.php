@@ -13,7 +13,8 @@ class OneFlowColour extends OneFlowBase {
 	 * @access public
 	 * @return void
 	 */
-	public function init()      {
+	#[\Override]
+    public function init()      {
 	  
 		$this->__addProperty("side1","4process");
 		$this->__addProperty("side2","4process");
