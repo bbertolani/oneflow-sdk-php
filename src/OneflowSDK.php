@@ -1,17 +1,12 @@
 <?php
-require_once "base.php";
+require_once __DIR__ . "/base.php";
 require_once __DIR__.'/order/order.php';
 
 
 
 class OneFlowSDKLoader {
 
-	public $mappings;
-	public $orderModel;
-
-	public function __construct() {
-
-		$this->mappings = Array(
+	public $mappings = [
 			'source'=>'OneFlowPoint',
 			'destination'=>'OneFlowPoint',
 			'orderData'=>'OneFlowOrderData',
@@ -24,9 +19,12 @@ class OneFlowSDKLoader {
 			'shipTo'=>'OneFlowAddress',
 			'returnAddress'=>'OneFlowReturnAddress',
 			'carrier'=>'OneFlowCarrier'
-		);
+		];
+	public $orderModel;
 
-	}
+	public function __construct()
+    {
+    }
 
 }
 
@@ -37,7 +35,10 @@ $loader = new OneFlowSDKLoader();
  */
 class OneflowSDK {
 
-	protected $url;
+	private readonly string $apiName;
+    private readonly string $version;
+    public $authHeader;
+    protected $url;
 	protected $file_url;
 	protected $key;
 	protected $secret;
@@ -56,9 +57,9 @@ class OneflowSDK {
 		$this->apiName = "connect";
 		$this->version = "0.1";
 		$this->authHeader = "x-oneflow-authorization";
-		$this->retries = isset($options->retries) ? $options->retries : 3;
-		$this->retryCondition = isset($options->retryCondition) ? $options->retryCondition : "OneflowSDK::isRetryableError";
-		$this->retryDelay = isset($options->retryDelay) ? $options->retryDelay : "OneflowSDK::exponentialDelay";
+		$this->retries = $options?->retries ?? 3;
+		$this->retryCondition = $options?->retryCondition ?? "OneflowSDK::isRetryableError";
+		$this->retryDelay = $options?->retryDelay ?? "OneflowSDK::exponentialDelay";
 	}
 
 	//ACCOUNTS
@@ -74,7 +75,7 @@ class OneflowSDK {
 	 * @return mixed
 	 */
 	public function accountsGetMy(){
-		return json_decode($this->get('/account'));
+		return json_decode((string) $this->get('/account'));
 	}
 
 	/**
@@ -84,7 +85,7 @@ class OneflowSDK {
 	 * @return mixed
 	 */
 	public function accountsGetAll(){
-		return json_decode($this->get('/account/all'));
+		return json_decode((string) $this->get('/account/all'));
 	}
 
 	/**
@@ -95,7 +96,7 @@ class OneflowSDK {
 	 * @return mixed
 	 */
 	public function accountsGetById($id){
-		return json_decode($this->get('/account/' . $id));
+		return json_decode((string) $this->get('/account/' . $id));
 	}
 
 	/**
@@ -105,7 +106,7 @@ class OneflowSDK {
 	 * @return mixed
 	 */
 	public function accountsCreate($data){
-		return json_decode($this->post('/account', $data));
+		return json_decode((string) $this->post('/account', $data));
 	}
 
 	//ORDERS
@@ -118,7 +119,7 @@ class OneflowSDK {
 	 * @return mixed
 	 */
 	private function processOrderArray($orderResponse){
-		$orders = Array();
+		$orders = [];
 
 		if ($orderResponse)	{
 			foreach ($orderResponse as $k=>$order)	{
@@ -144,7 +145,7 @@ class OneflowSDK {
 	 */
 	public function ordersList($page = 1, $pagesize = 10){
 		$path = '/order?page=' . $page . ($pagesize ? "&pagesize=" .  $pagesize : "");
-		$list = json_decode($this->get($path));
+		$list = json_decode((string) $this->get($path));
 
 		return $list;
 	}
@@ -157,7 +158,7 @@ class OneflowSDK {
 	 * @return OneFlowOrder
 	 */
 	public function ordersGetById($id){
-		$order = json_decode($this->get('/order/' . $id));
+		$order = json_decode((string) $this->get('/order/' . $id));
 		return new OneFlowOrder($order);
 	}
 
@@ -198,7 +199,7 @@ class OneflowSDK {
 	 */
 	public function postFile($uploadUrl, $localPath){
 		if (file_exists($localPath))	{
-			return json_decode($this->post_file_s3($uploadUrl, $localPath));
+			return json_decode((string) $this->post_file_s3($uploadUrl, $localPath));
 		}	else	{
 			return json_decode('{"success":false, "message":"File: '.$localPath.' does not exist"}');
 		}
@@ -212,8 +213,7 @@ class OneflowSDK {
 	 * @return mixed
 	 */
 	public function orderCancel($id){
-		if (strlen($id)>0)		return $this->put("/order/$id/cancel");
-		else					return false;
+		return $this->put("/order/$id/cancel");
 	}
 
 	/**
@@ -225,8 +225,7 @@ class OneflowSDK {
 	 * @return mixed
 	 */
 	public function ordersUpdateById($id, $orderData){
-		if (strlen($id)>0)	return $this->put("/order/$id", json_encode($orderData));
-		else				return false;
+		return $this->put("/order/$id", json_encode($orderData));
 	}
 
 	/**
@@ -240,24 +239,24 @@ class OneflowSDK {
 	 * @return mixed
 	 */
 	public function request($method, $path, $jsonData=null, $optional_headers = null) {
-		ini_set("track_errors","on");
-
 		$timestamp = time();
 		$url = $this->url.$path;
 		$urlParts = parse_url($url);
 		$fullPath = $urlParts['path'];
 
-		if (filter_var($url, FILTER_VALIDATE_URL)===FALSE)	return false;
+		if (filter_var($url, FILTER_VALIDATE_URL)===FALSE) {
+            return false;
+        }
 
-		$params = array(
-			'http' => array(
+		$params = [
+			'http' => [
 				'ignore_errors' => '1',
 				'method' => $method
-			),
-			'ssl' => array(
+			],
+			'ssl' => [
 				'ciphers' => 'ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA384:DH-DSS-AES256-GCM-SHA384:DHE-DSS-AES256-GCM-SHA384:DH-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-SHA256:DHE-DSS-AES256-SHA256:DH-RSA-AES256-SHA256:DH-DSS-AES256-SHA256:ECDH-RSA-AES256-GCM-SHA384:ECDH-ECDSA-AES256-GCM-SHA384:ECDH-RSA-AES256-SHA384:ECDH-ECDSA-AES256-SHA384:AES256-GCM-SHA384:AES256-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA256:DH-DSS-AES128-GCM-SHA256:DHE-DSS-AES128-GCM-SHA256:DH-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-SHA256:DHE-DSS-AES128-SHA256:DH-RSA-AES128-SHA256:DH-DSS-AES128-SHA256:ECDH-RSA-AES128-GCM-SHA256:ECDH-ECDSA-AES128-GCM-SHA256:ECDH-RSA-AES128-SHA256:ECDH-ECDSA-AES128-SHA256:AES128-GCM-SHA256:AES128-SHA256'
-			)
-		);
+			]
+		];
 
 		if ($method=="POST" || $method=="PUT")	{
 			$params['http']['content'] = $jsonData;
@@ -267,7 +266,7 @@ class OneflowSDK {
 		$params['http']['header'][] = "x-oneflow-algorithm: SHA256";
 		$params['http']['header'][] = $this->authHeader.": ".$this->token($method, $fullPath, $timestamp);
 
-		foreach ($optional_headers as $name => $value)	{
+		foreach (($optional_headers ?? []) as $name => $value)	{
 			$params['http']['header'][] = "$name: $value";
 		}
 
@@ -280,12 +279,18 @@ class OneflowSDK {
 			}
 			
 			$response = stream_get_contents($fp);
-			if ($response === false)	throw new Exception("Problem reading data from $url, $php_errormsg");
+			if ($response === false) {
+				$lastError = error_get_last();
+				$message = $lastError['message'] ?? 'Unknown error';
+                throw new Exception("Problem reading data from $url, $message");
+            }
 
 			preg_match('{HTTP\/\S*\s(\d{3})}', $http_response_header[0], $match);
 			$status = $match[1];
 
-			if (!call_user_func($this->retryCondition, $status, $method, $path)) break;
+			if (!call_user_func($this->retryCondition, $status, $method, $path)) {
+                break;
+            }
 			$attempt++;
 			call_user_func($this->retryDelay, $attempt, $status);
 		}
@@ -302,9 +307,9 @@ class OneflowSDK {
 	 */
 	public function get($path, $format = 'application/json'){
 		try {
-			$response = $this->request("GET", $path, "", array(
+			$response = $this->request("GET", $path, "", [
 	    		'Accept' => $format,
-			));
+			]);
 		} catch (Exception $e) {
 		    $response = null;
 			echo "get exception\n";
@@ -324,10 +329,10 @@ class OneflowSDK {
 	 */
 	public function post($path, $jsonData, $format = 'application/json')	{
 		try {
-			$response = $this->request("POST", $path, $jsonData, array(
+			$response = $this->request("POST", $path, $jsonData, [
 	    		'Content-Type' => $format,
 	    		'Accept' => $format,
-			));
+			]);
 		} catch (Exception $e) {
             $response = null;
             echo $e->getMessage()."\n";
@@ -346,10 +351,10 @@ class OneflowSDK {
 	 */
 	public function put($path, $jsonData = null, $format = 'application/json'){
 		try {
-			$response = $this->request("PUT", $path, $jsonData, array(
+			$response = $this->request("PUT", $path, $jsonData, [
 	    		'Content-Type' => $format,
 	    		'Accept' => $format,
-			));
+			]);
 		} catch (Exception $e) {
             $response = null;
             echo $e->getMessage()."\n";
@@ -367,9 +372,9 @@ class OneflowSDK {
 	 */
 	public function del($path, $format = 'application/json'){
 		try {
-			$response = $this->request("DELETE", $path, "", array(
+			$response = $this->request("DELETE", $path, "", [
 	    		'Accept' => $format,
-			));
+			]);
 		} catch (Exception $e) {
             $response = null;
             echo $e->getMessage()."\n";
@@ -400,23 +405,29 @@ class OneflowSDK {
 		echo "File Size      : ".strlen($fileContents)."\n";
 
 		//set the ctx params
-		$params = array(
-			'http' => array(
+		$params = [
+			'http' => [
 				'ignore_errors' => '1',
 				'method' => 'PUT',
-				'header' => Array(
+				'header' => [
 					"Content-Type: application/pdf"
-				),
+				],
 				'content' => $fileContents
-		    ));
+		    ]];
 		$ctx = stream_context_create($params);
 
 		//upload the file
 		$fp = fopen($uploadUrl, 'rb', false, $ctx);
-		if (!$fp)					throw new Exception("PROBLEM:\n".implode("\n\t", error_get_last())."\n\n\n\n");
+		if (!$fp) {
+            throw new Exception("PROBLEM:\n".implode("\n\t", error_get_last())."\n\n\n\n");
+        }
 
 		$response = stream_get_contents($fp);
-		if ($response === false) 	throw new Exception("Problem reading data from $uploadUrl, $php_errormsg");
+		if ($response === false) {
+			$lastError = error_get_last();
+			$message = $lastError['message'] ?? 'Unknown error';
+            throw new Exception("Problem reading data from $uploadUrl, $message");
+        }
 
 		return $response;
 	}
@@ -431,8 +442,8 @@ class OneflowSDK {
 	 * @return string
 	 */
 	private function token($method, $path, $timestamp){
-		$stringToSign = strtoupper($method) . ' ' . urldecode($path) . ' ' . $timestamp;
-		return $this->key . ':' . hash_hmac('sha256', $stringToSign, $this->secret);
+		$stringToSign = strtoupper((string) $method) . ' ' . urldecode((string) $path) . ' ' . $timestamp;
+		return $this->key . ':' . hash_hmac('sha256', $stringToSign, (string) $this->secret);
 	}
 
 	/**
@@ -445,7 +456,7 @@ class OneflowSDK {
 	 */
 	private static function exponentialDelay($attempt, $status) {
 		$coefficient = ($status === '429') ? (300 * 60) : 100; // assume 429 limit by minute
-		$delay = pow(2, $attempt) * $coefficient;
+		$delay = 2 ** $attempt * $coefficient;
 		$randomSum = $delay * 0.04 * random_int(0, 10); // 0-40% of the delay
 		usleep(($delay + $randomSum) * 1000);
 	}
