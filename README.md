@@ -2,18 +2,22 @@
 
 ## Installation instructions ##
  
+### Requirements ###
+
+- PHP 8.4 (2.0.0 and later)
+
 ### Composer ####
 
 Add the following line into your composer.json require block
 
     "require": {
         ...
-        "oneflow/php-sdk": "dev-master"
+        "oneflow/php-sdk": "2.0.0"
     }
   
 Or run this command in your terminal
 
-    php composer.phar require oneflow/php-sdk:dev-master
+    php composer.phar require oneflow/php-sdk:2.0.0
 
 ### Git ###
     
@@ -36,3 +40,9 @@ Run tests with:
 For code coverage, install Xdebug and set:
 
     XDEBUG_MODE=coverage
+
+## Static analysis ##
+
+Run PHPStan with:
+
+    /opt/homebrew/opt/php@8.4/bin/php ./vendor/bin/phpstan analyse --no-progress --memory-limit=512M

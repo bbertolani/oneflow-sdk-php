@@ -25,7 +25,7 @@
     "phpstan/phpstan": "^2.1"
   },
   "scripts": {
-    "test": "./vendor/bin/phpunit --bootstrap ./vendor/autoload.php --testdox --coverage-clover=coverage.xml --coverage-html coverage --whitelist src tests",
+    "test": "./vendor/bin/phpunit --bootstrap ./vendor/autoload.php --testdox tests",
     "phpstan": "./vendor/bin/phpstan analyse"
   },
   "suggest": {
